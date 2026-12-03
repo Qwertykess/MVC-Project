@@ -1,10 +1,10 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Web Application</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebApplication1.styles.css" asp-append-version="true" />
 </head>
@@ -12,32 +12,54 @@
 <body>
 
     <!-- TOP NAVIGATION -->
-    <header>
-        <nav class="top-menu">
+    <header class="mb-3">
+        <nav class="navbar navbar-expand navbar-dark bg-dark border-bottom box-shadow">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Profile" asp-action="Menu">Web Application</a>
 
-            <a class="web-title"asp-controller = "Johnry" asp-action = "Index">Web Application</a>
-
-            <div class="nav-links">
-                <a asp-controller="Johnry"asp-action="Index">Menu</a>
-                <a asp-controller="Johnry"asp-action="Profile">Profile</a>
-                <a asp-controller="Johnry"asp-action="Portfolio">Portfolio</a>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto">
+                        <!-- Kenneth -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">Kenneth</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" asp-controller="Profile" asp-action="Menu">Menu</a></li>
+                                <li><a class="dropdown-item" asp-controller="Profile" asp-action="Details">Profile</a></li>
+                                <li><a class="dropdown-item" asp-controller="Profile" asp-action="Projects">Portfolio</a></li>
+                            </ul>
+                        </li>
+                        <!-- Johnry -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">Johnry</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" asp-controller="Johnry" asp-action="Index">Menu</a></li>
+                                <li><a class="dropdown-item" asp-controller="Johnry" asp-action="Profile">Profile</a></li>
+                                <li><a class="dropdown-item" asp-controller="Johnry" asp-action="Portfolio">Portfolio</a></li>
+                            </ul>
+                        </li>
+                        
+                    </ul>
+                </div>
             </div>
-
         </nav>
     </header>
-
 
     <!-- PAGE CONTENT -->
     <main>
         @RenderBody()
     </main>
 
-
-    <!-- BOTTOM FOOTER -->
-    <footer class="bottom-footer">
-        <p>© 2026 - Web Application</p>
+    <footer class="border-top footer text-muted bg-dark">
+        <div class="container text-light">
+            &copy; 2026 - Web Application
+        </div>
     </footer>
 
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
