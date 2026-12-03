@@ -27,8 +27,7 @@ public class Program
         app.MapStaticAssets();
         app.MapControllerRoute(
             name: "default",
-            pattern: "{controller=Profile}/{action=Menu}/{id?}")
-            .WithStaticAssets();
+            pattern: "{controller=Profile}/{action=Menu}/{id?}").WithStaticAssets();
 
         app.Run();
     }
